@@ -1,109 +1,255 @@
-# Heart Disease Prediction Using Naive Bayes and Logistic Regression
+# Heart Disease Prediction Web App
 
-This project trains two binary classification models to predict whether a patient is likely to have heart disease from 13 medical input values.
+A machine learning web application that predicts heart disease risk from patient clinical inputs using Gaussian Naive Bayes and Logistic Regression models trained on the Cleveland heart disease dataset.
 
-## Objective
+## Project Overview
 
-The module uses historical patient examples from the UCI Cleveland heart disease dataset to train:
+This project combines a complete supervised machine learning workflow with a polished React web interface. The system trains two binary classification models, saves the trained artifacts, and uses those artifacts to generate predictions for new patient records.
+
+The web app starts with a landing page that introduces common heart related diseases, then guides the user through a step-by-step test. After the user completes the questions, the app submits the patient values to the Python backend and returns a final prediction, model probability, model comparison, and plain-language explanation.
+
+This project is for educational and demonstration purposes only. It is not a medical diagnosis tool and should not replace professional clinical advice.
+
+## Key Features
+
+- Landing page with heart health information
+- Step-by-step heart disease risk test
+- React, TypeScript, Vite, and Tailwind CSS frontend
+- Python backend that serves the built frontend and prediction API
+- Logistic Regression and Gaussian Naive Bayes models
+- Saved model artifacts for repeat predictions
+- Probability output from Logistic Regression
+- Final result explanation with model agreement details
+- Health check endpoint for deployment testing
+
+## Machine Learning Models
+
+The project trains two classification models:
 
 - Gaussian Naive Bayes
 - Logistic Regression
 
-After training, saved models are reused to predict new patient cases. User input is only used for prediction and does not replace the training dataset.
+When both models agree, the app reports that shared prediction. When they disagree, the app uses the Logistic Regression prediction as the final decision because it also provides a probability score.
 
 ## Dataset
 
-Source: UCI Heart Disease processed Cleveland dataset.
+The project uses the UCI Cleveland heart disease dataset.
 
-Local file: `dataset/heart.csv`
+Local dataset files:
 
-The downloaded UCI file was cleaned into this schema:
+- `dataset/heart.csv`
+- `dataset/processed.cleveland.data`
+
+The model uses 13 patient input features:
 
 | Column | Meaning |
 | --- | --- |
-| age | Patient age |
-| sex | Patient sex |
-| cp | Chest pain type |
-| trestbps | Resting blood pressure |
-| chol | Serum cholesterol |
-| fbs | Fasting blood sugar |
-| restecg | Resting ECG result |
-| thalach | Maximum heart rate achieved |
-| exang | Exercise-induced angina |
-| oldpeak | ST depression caused by exercise |
-| slope | Slope of peak exercise ST segment |
-| ca | Number of major vessels |
-| thal | Thalassemia result |
-| target | Heart disease result |
+| `age` | Patient age |
+| `sex` | Patient sex |
+| `cp` | Chest pain type |
+| `trestbps` | Resting blood pressure |
+| `chol` | Serum cholesterol |
+| `fbs` | Fasting blood sugar |
+| `restecg` | Resting ECG result |
+| `thalach` | Maximum heart rate achieved |
+| `exang` | Exercise-induced angina |
+| `oldpeak` | ST depression caused by exercise |
+| `slope` | Slope of peak exercise ST segment |
+| `ca` | Number of major vessels |
+| `thal` | Thalassemia result |
 
-Target meaning:
+Target values:
 
 - `0`: No heart disease
 - `1`: Heart disease
 
-## Development Stack
+## Tech Stack
 
-- Python 3.11+
-- pandas, numpy
+- Python
+- pandas
+- numpy
 - scikit-learn
-- matplotlib
 - joblib
+- matplotlib
+- seaborn
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+
+## Project Structure
+
+```text
+.
+├── app.py                         # Terminal prediction app
+├── web_app.py                     # Python web server and API
+├── requirements.txt               # Python dependencies
+├── dataset/                       # Heart disease datasets
+├── models/                        # Saved model artifacts
+├── results/                       # Evaluation outputs and charts
+├── src/                           # Data loading, preprocessing, training, prediction
+└── frontend/                      # React TypeScript frontend
+```
 
 ## Setup
+
+Create and activate a Python virtual environment:
 
 ```bash
 python3 -m venv venv
 source venv/bin/activate
+```
+
+Install Python dependencies:
+
+```bash
 pip install -r requirements.txt
 ```
 
-## Train and Evaluate
+Install frontend dependencies:
+
+```bash
+cd frontend
+npm install
+cd ..
+```
+
+## Run the Web App
+
+Build the frontend:
+
+```bash
+cd frontend
+npm run build
+cd ..
+```
+
+Start the Python web server:
+
+```bash
+python3 web_app.py
+```
+
+Open the app:
+
+```text
+http://127.0.0.1:8000
+```
+
+## Development Mode
+
+Run the Python backend in one terminal:
+
+```bash
+source venv/bin/activate
+python3 web_app.py
+```
+
+Run the Vite frontend development server in another terminal:
+
+```bash
+cd frontend
+npm run dev
+```
+
+The Vite development server proxies API requests to the Python backend.
+
+## Train and Evaluate Models
+
+Run:
 
 ```bash
 python3 -m src.train_models
 ```
 
-This creates:
+This creates or updates:
 
 - `models/naive_bayes_model.pkl`
 - `models/logistic_regression_model.pkl`
 - `models/scaler.pkl`
+- `models/feature_columns.pkl`
 - `results/evaluation_output.txt`
 - `results/confusion_matrix_naive_bayes.png`
 - `results/confusion_matrix_logistic_regression.png`
 - `results/model_comparison.png`
 
-## Make Predictions
+## Terminal Prediction
 
-Run the terminal app:
+Run the interactive terminal app:
 
 ```bash
 python3 app.py
 ```
 
-Or run the sample prediction directly:
+Run a sample prediction:
 
 ```bash
 python3 -m src.prediction
 ```
 
-Example input fields:
+## API Endpoints
 
 ```text
-age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope, ca, thal
+GET /health
 ```
 
-The output includes:
+Returns a simple server health response.
+
+```text
+GET /api/fields
+```
+
+Returns the form fields, labels, options, and sample values used by the frontend.
+
+```text
+POST /api/predict
+```
+
+Accepts patient input values and returns:
 
 - Naive Bayes prediction
 - Logistic Regression prediction
 - Logistic Regression probability
 - Final prediction
+- Human-readable result response
 
-## Evaluation Results
+## Example Prediction Request
 
-The exact results are saved in `results/evaluation_output.txt` after training. Logistic Regression is usually the preferred final decision when the two models disagree because it provides a calibrated probability for the positive class.
+```json
+{
+  "patient": {
+    "age": 52,
+    "sex": 1,
+    "cp": 4,
+    "trestbps": 125,
+    "chol": 212,
+    "fbs": 0,
+    "restecg": 1,
+    "thalach": 168,
+    "exang": 0,
+    "oldpeak": 1,
+    "slope": 2,
+    "ca": 2,
+    "thal": 3
+  }
+}
+```
 
-## Conclusion
+## Deployment Notes
 
-This project demonstrates a complete supervised machine learning flow: load a public dataset, clean it, split features and target, scale features, train Gaussian Naive Bayes and Logistic Regression, evaluate both models, save artifacts, and predict new patient cases from user input.
+For deployment, the host should run the frontend build step before starting the Python server:
+
+```bash
+cd frontend && npm install && npm run build && cd ..
+python3 web_app.py
+```
+
+Most cloud hosts also require the server to bind to `0.0.0.0` and use the host-provided `PORT` environment variable. The local development server currently runs at:
+
+```text
+http://127.0.0.1:8000
+```
+
+## Disclaimer
+
+This application is a machine learning demonstration based on a public dataset. It explains model output for educational use and should not be used as a substitute for diagnosis, treatment, or advice from a qualified healthcare professional.

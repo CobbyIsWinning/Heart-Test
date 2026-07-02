@@ -3,3 +3,6 @@ __pycache__/
 .matplotlib/
 venv/
 .venv/
+node_modules/
+dist/
+*.tsbuildinfo
