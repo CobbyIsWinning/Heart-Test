@@ -237,14 +237,23 @@ Accepts patient input values and returns:
 
 ## Deployment Notes
 
-For deployment, the host should run the frontend build step before starting the Python server:
+This project is prepared for Render deployment with:
 
-```bash
-cd frontend && npm install && npm run build && cd ..
-python3 web_app.py
-```
+- `Dockerfile`
+- `.dockerignore`
+- `render.yaml`
 
-Most cloud hosts also require the server to bind to `0.0.0.0` and use the host-provided `PORT` environment variable. The local development server currently runs at:
+Recommended Render setup:
+
+1. Push this project to GitHub.
+2. In Render, create a new Web Service from the GitHub repository.
+3. Render should detect the `render.yaml` blueprint and Docker environment.
+4. Set the health check path to `/health` if Render asks for one.
+5. Deploy.
+
+The Docker build installs Python dependencies, installs frontend dependencies, builds the React app, copies the built frontend into `frontend/dist`, and starts the Python server.
+
+The server is configured to bind to `0.0.0.0` and use Render's `PORT` environment variable. For local development, it still defaults to:
 
 ```text
 http://127.0.0.1:8000

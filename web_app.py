@@ -1,5 +1,6 @@
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
+import os
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -194,8 +195,8 @@ def build_response_text(result: dict) -> str:
 
 
 def main() -> None:
-    host = "127.0.0.1"
-    port = 8000
+    host = os.environ.get("HOST", "0.0.0.0")
+    port = int(os.environ.get("PORT", "8000"))
     server = ThreadingHTTPServer((host, port), HeartDiseaseHandler)
     print(f"Serving React app at http://{host}:{port}")
     print("Press Ctrl+C to stop.")

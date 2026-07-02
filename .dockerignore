@@ -1,0 +1,12 @@
+.git
+.matplotlib
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+node_modules/
+dist/
+.DS_Store

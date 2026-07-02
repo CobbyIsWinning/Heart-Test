@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: heart-disease-predictor
+    env: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
