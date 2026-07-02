@@ -1,0 +1,375 @@
+HEART DISEASE PREDICTION USING NAIVE BAYES AND LOGISTIC REGRESSION
+Project Documentation for Report and Submission
+
+
+1. PROJECT OVERVIEW
+
+This project is a machine learning application that predicts whether a patient is likely to have heart disease based on medical attributes. It uses the UCI Cleveland Heart Disease dataset and applies two supervised classification algorithms: Gaussian Naive Bayes and Logistic Regression.
+
+The system was developed as a complete end-to-end machine learning project. It includes dataset loading, data cleaning, preprocessing, model training, model evaluation, artifact saving, and patient prediction through a terminal-based application.
+
+The final output of the project is a prediction result that classifies a patient as either:
+
+- No Heart Disease
+- Heart Disease
+
+
+2. PROJECT OBJECTIVES
+
+The main objectives of this project are:
+
+1. To build a machine learning model that can predict heart disease using patient medical data.
+2. To compare the performance of Gaussian Naive Bayes and Logistic Regression.
+3. To preprocess and clean the dataset before training.
+4. To evaluate the models using standard classification metrics.
+5. To save trained models for future prediction use.
+6. To provide a simple terminal interface where a user can enter patient data and receive a prediction.
+
+
+3. PROBLEM STATEMENT
+
+Heart disease is one of the major health risks worldwide. Early prediction can help support decision-making and encourage patients to seek professional medical attention. This project addresses the problem by using historical patient data to train classification models that identify whether a patient is likely to have heart disease.
+
+The project does not replace medical diagnosis. It is intended for educational and demonstration purposes only.
+
+
+4. DATASET DESCRIPTION
+
+The dataset used in this project is based on the UCI Cleveland Heart Disease dataset.
+
+Local dataset file:
+dataset/heart.csv
+
+The dataset contains 297 cleaned patient records and 14 columns. There are 13 input features and 1 target column.
+
+Dataset inspection result:
+
+- Number of records: 297
+- Number of columns: 14
+- Missing values after cleaning: 0
+- Duplicate rows after cleaning: 0
+- No Heart Disease records: 160
+- Heart Disease records: 137
+
+
+5. DATASET COLUMNS
+
+The project uses the following columns:
+
+age:
+Patient age.
+
+sex:
+Patient sex. A value of 1 represents male and 0 represents female.
+
+cp:
+Chest pain type.
+
+trestbps:
+Resting blood pressure.
+
+chol:
+Serum cholesterol.
+
+fbs:
+Fasting blood sugar. A value of 1 represents true and 0 represents false.
+
+restecg:
+Resting electrocardiographic result.
+
+thalach:
+Maximum heart rate achieved.
+
+exang:
+Exercise-induced angina. A value of 1 represents yes and 0 represents no.
+
+oldpeak:
+ST depression caused by exercise relative to rest.
+
+slope:
+Slope of the peak exercise ST segment.
+
+ca:
+Number of major vessels.
+
+thal:
+Thalassemia result.
+
+target:
+Final class label. A value of 0 means no heart disease, and a value of 1 means heart disease.
+
+
+6. TECHNOLOGIES USED
+
+The project was developed using the following technologies and libraries:
+
+- Python
+- pandas
+- numpy
+- scikit-learn
+- matplotlib
+- seaborn
+- joblib
+
+The required dependencies are listed in:
+requirements.txt
+
+
+7. PROJECT STRUCTURE
+
+The project is organized as follows:
+
+app.py
+Main terminal application used to enter patient data and display prediction results.
+
+README.md
+General project overview, setup instructions, training command, and prediction instructions.
+
+REPORT.md
+Short summary report of the project.
+
+PROJECT_DOCUMENTATION.txt
+Detailed project documentation prepared for report making and submission.
+
+requirements.txt
+List of Python dependencies required by the project.
+
+dataset/heart.csv
+Cleaned heart disease dataset used for training and evaluation.
+
+dataset/processed.cleveland.data
+Original processed Cleveland dataset source file.
+
+src/data_loader.py
+Loads the dataset, validates expected columns, cleans values, removes missing values and duplicates, and separates features from the target label.
+
+src/preprocessing.py
+Splits the dataset into training and testing sets and applies StandardScaler to scale feature values.
+
+src/train_models.py
+Trains Gaussian Naive Bayes and Logistic Regression models, saves trained model files, and generates evaluation outputs.
+
+src/evaluate_models.py
+Calculates classification metrics and saves confusion matrix and model comparison charts.
+
+src/prediction.py
+Loads saved models and scaler, normalizes patient input, runs predictions, and returns the final prediction.
+
+models/
+Stores trained model artifacts and the feature scaler.
+
+results/
+Stores evaluation text output and generated model performance images.
+
+
+8. METHODOLOGY
+
+The project follows a standard supervised machine learning workflow:
+
+1. Dataset Loading
+The dataset is loaded from dataset/heart.csv using pandas.
+
+2. Data Validation
+The program checks that all expected feature columns and the target column are present.
+
+3. Data Cleaning
+All columns are converted to numeric values. Missing values and duplicate rows are removed. The target column is converted into a binary classification label, where 0 means no heart disease and 1 means heart disease.
+
+4. Feature and Target Separation
+The 13 medical attributes are used as input features, while the target column is used as the output label.
+
+5. Train-Test Split
+The dataset is divided into 80 percent training data and 20 percent testing data. Stratified splitting is used so that both classes remain proportionally represented in the training and testing sets.
+
+6. Feature Scaling
+StandardScaler is applied to the feature values. Scaling improves consistency for algorithms such as Logistic Regression.
+
+7. Model Training
+Two models are trained:
+- Gaussian Naive Bayes
+- Logistic Regression
+
+8. Model Evaluation
+The trained models are tested using the test dataset. Performance is measured using accuracy, precision, recall, F1-score, confusion matrix, and classification report.
+
+9. Artifact Saving
+The trained models, scaler, and feature list are saved in the models directory using joblib.
+
+10. Prediction
+The saved models are loaded and used to predict new patient records entered by the user.
+
+
+9. MACHINE LEARNING MODELS
+
+Gaussian Naive Bayes
+
+Gaussian Naive Bayes is a probabilistic classification algorithm based on Bayes' theorem. It assumes that the input features are conditionally independent given the class label. It is simple, fast, and effective for many numerical classification problems.
+
+In this project, it is used because the heart disease dataset contains several numerical medical measurements.
+
+Logistic Regression
+
+Logistic Regression is a classification algorithm commonly used for binary classification problems. It estimates the probability that an input belongs to a class. In this project, it predicts the probability that a patient belongs to the heart disease class.
+
+Logistic Regression is useful because it provides both a class prediction and a probability score.
+
+
+10. MODEL EVALUATION RESULTS
+
+The evaluation results were saved in:
+results/evaluation_output.txt
+
+Naive Bayes results:
+
+- Accuracy: 0.8833
+- Precision: 0.8889
+- Recall: 0.8571
+- F1-score: 0.8727
+- Confusion Matrix:
+  [[29  3]
+   [ 4 24]]
+
+Logistic Regression results:
+
+- Accuracy: 0.8333
+- Precision: 0.8462
+- Recall: 0.7857
+- F1-score: 0.8148
+- Confusion Matrix:
+  [[28  4]
+   [ 6 22]]
+
+Based on these results, Gaussian Naive Bayes achieved higher accuracy, precision, recall, and F1-score on the saved test run. Logistic Regression remains useful because it provides a probability value for the heart disease class.
+
+
+11. GENERATED OUTPUT FILES
+
+The training process generates the following files:
+
+models/naive_bayes_model.pkl
+Saved Gaussian Naive Bayes model.
+
+models/logistic_regression_model.pkl
+Saved Logistic Regression model.
+
+models/scaler.pkl
+Saved StandardScaler used to transform patient input.
+
+models/feature_columns.pkl
+Saved list of model input columns.
+
+results/evaluation_output.txt
+Text file containing dataset inspection and model evaluation results.
+
+results/confusion_matrix_naive_bayes.png
+Confusion matrix image for the Naive Bayes model.
+
+results/confusion_matrix_logistic_regression.png
+Confusion matrix image for the Logistic Regression model.
+
+results/model_comparison.png
+Bar chart comparing the accuracy of the trained models.
+
+
+12. PREDICTION FLOW
+
+The prediction process works as follows:
+
+1. The user runs app.py.
+2. The system asks whether to use a sample patient or enter new patient values.
+3. The user provides 13 input values.
+4. The saved scaler transforms the input values.
+5. The Naive Bayes model predicts the class.
+6. The Logistic Regression model predicts the class and probability.
+7. The system returns:
+   - Naive Bayes prediction
+   - Logistic Regression prediction
+   - Logistic Regression probability
+   - Final prediction
+
+If both models agree, their shared result is used. If they disagree, the Logistic Regression prediction is used as the final prediction because it provides a probability estimate.
+
+
+13. HOW TO RUN THE PROJECT
+
+Step 1: Create a virtual environment.
+
+python3 -m venv venv
+
+Step 2: Activate the virtual environment.
+
+source venv/bin/activate
+
+Step 3: Install dependencies.
+
+pip install -r requirements.txt
+
+Step 4: Train and evaluate the models.
+
+python3 -m src.train_models
+
+Step 5: Run the prediction application.
+
+python3 app.py
+
+Optional: Run the sample prediction directly.
+
+python3 -m src.prediction
+
+
+14. SAMPLE INPUT FIELDS
+
+The user must provide values for the following fields:
+
+age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope, ca, thal
+
+Example sample patient used in the project:
+
+age: 52
+sex: 1
+cp: 4
+trestbps: 125
+chol: 212
+fbs: 0
+restecg: 1
+thalach: 168
+exang: 0
+oldpeak: 1.0
+slope: 2
+ca: 2
+thal: 3
+
+
+15. LIMITATIONS
+
+This project has the following limitations:
+
+1. The dataset is relatively small, with 297 cleaned records.
+2. The model should not be used as a replacement for professional medical diagnosis.
+3. The prediction depends on the quality and correctness of entered patient values.
+4. Only two classification algorithms were compared.
+5. The application currently uses a terminal interface rather than a graphical user interface.
+
+
+16. FUTURE IMPROVEMENTS
+
+Possible future improvements include:
+
+1. Adding more machine learning models such as Random Forest, Support Vector Machine, or XGBoost.
+2. Using a larger and more diverse medical dataset.
+3. Adding hyperparameter tuning.
+4. Creating a web-based user interface.
+5. Adding cross-validation for more reliable model evaluation.
+6. Adding stronger input validation for medical feature ranges.
+7. Saving prediction history for review.
+
+
+17. CONCLUSION
+
+This project successfully demonstrates a complete machine learning workflow for heart disease prediction. The dataset was cleaned, preprocessed, split into training and testing data, scaled, and used to train Gaussian Naive Bayes and Logistic Regression models.
+
+The trained models were evaluated using standard classification metrics, and the final artifacts were saved for reuse. The project also includes a terminal application that allows users to enter patient data and receive a prediction.
+
+From the saved evaluation results, Gaussian Naive Bayes achieved the highest performance on the test set with an accuracy of 88.33 percent, while Logistic Regression achieved an accuracy of 83.33 percent and provided useful probability output.
+
+Overall, the project is complete and suitable for academic report preparation, demonstration, and submission.
