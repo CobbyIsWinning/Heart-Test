@@ -11,6 +11,7 @@ from src.prediction import predict_patient, sample_patient
 ROOT_DIR = Path(__file__).parent
 FRONTEND_DIR = ROOT_DIR / "frontend"
 FRONTEND_DIST_DIR = FRONTEND_DIR / "dist"
+ASSET_PREFIXES = ("/assets/", "/src/")
 
 
 FIELD_METADATA = {
@@ -157,10 +158,23 @@ class HeartDiseaseHandler(SimpleHTTPRequestHandler):
             return
 
         if parsed_path == "/health":
-            response_json(self, 200, {"status": "ok"})
+            response_json(
+                self,
+                200,
+                {
+                    "status": "ok",
+                    "frontend_dist": FRONTEND_DIST_DIR.exists(),
+                    "static_root": self.directory,
+                },
+            )
             return
 
-        if parsed_path == "/" or not Path(self.directory, parsed_path.lstrip("/")).exists():
+        requested_file = Path(self.directory, parsed_path.lstrip("/"))
+        if parsed_path.startswith(ASSET_PREFIXES) and not requested_file.exists():
+            response_json(self, 404, {"error": f"Static asset not found: {parsed_path}"})
+            return
+
+        if parsed_path == "/" or not requested_file.exists():
             self.path = "/index.html"
 
         return super().do_GET()
